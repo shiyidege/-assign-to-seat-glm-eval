@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>cdc7-4-3-2 details</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.7.1/jquery-3.7.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="miplib.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">MIPLIB 2017</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    About
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="history.html">History</a>
+    </li>
+    <li>
+      <a href="news.html">News Log</a>
+    </li>
+    <li>
+      <a href="CHANGELOG.html">Changelog</a>
+    </li>
+    <li>
+      <a href="links.html">Links</a>
+    </li>
+    <li>
+      <a href="involved_people.html">Involved People</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="tag_benchmark.html">Benchmark</a>
+</li>
+<li>
+  <a href="tag_collection.html">Collection</a>
+</li>
+<li>
+  <a href="download.html">Download</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Help
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="Selection_Methodology.html">Selection Methodology</a>
+    </li>
+    <li>
+      <a href="statistics.html">Instance Statistics Guide</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+
+</div>
+
+
+<h1>
+cdc7-4-3-2
+</h1>
+<h3>
+<a href="tag_binary.html" class="nounderline"><span
+class="label label-binary">binary</span></a>
+<a href="tag_set_packing.html" class="nounderline"><span
+class="label label-set_packing">set_packing</span></a>
+</h3>
+<div class="row">
+<div class="col-md-9">
+<table>
+<colgroup>
+<col width="30%" />
+<col width="10%" />
+<col width="12%" />
+<col width="10%" />
+<col width="6%" />
+<col width="12%" />
+<col width="5%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Submitter</th>
+<th>Variables</th>
+<th>Constraints</th>
+<th>Density</th>
+<th>Status</th>
+<th>Group</th>
+<th>Objective</th>
+<th>MPS File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sascha Kurz</td>
+<td>11811</td>
+<td>14478</td>
+<td>1.51955e-03</td>
+<td><a href="tag_open.html" class="nounderline"><span
+class="label label-open">open</span></a></td>
+<td>–</td>
+<td>-333.0*</td>
+<td><a
+href="WebData/instances/cdc7-4-3-2.mps.gz">cdc7-4-3-2.mps.gz</a></td>
+</tr>
+</tbody>
+</table>
+<p>Codes for Networkcoding A constant dimension code with parameters n,
+k, d and q is a collection of k-dimensional subspaces of the
+n-dimensional vector space <span class="math inline">\(GF(q)^n\)</span>
+over a finite field with q elements, called codewords, such that the
+dimension of the intersection of each pair of different k-dimensional
+subspaces is at most <span class="math inline">\(k-d/2\)</span>. Let
+<span class="math inline">\(A_q(n,d;k)\)</span> denote the maximum
+number of codewords. For instance cdc6-4-3-2 <span
+class="math inline">\(A_2(6,4;3)=77\)</span> is known , while <span
+class="math inline">\(333 \le A_2(7,4;3) \le 381\)</span> for instance
+cdc7-4-3-2 are the tightest known bounds, see e.g. . A code of size 381
+would correspond to a putative binary q-analog of the Fano plane (finite
+projective plane of order 2 with 7 points and lines). More bounds are
+available at <a href="http://subspacecodes.uni-bayreuth.de"
+class="uri">http://subspacecodes.uni-bayreuth.de</a>.</p>
+</div>
+<div class="col-md-3">
+<div class="gallery">
+<a target="_blank" href="instance_locations/cdc7-4-3-2.png">
+<img src="instance_locations/cdc7-4-3-2.png" alt="Location of instance in collection" width = "25%" />
+</a>
+<div class="desc">
+<p>Location of instance in collection</p>
+</div>
+</div>
+</div>
+</div>
+<div id="instance-statistics" class="section level1">
+<h1>Instance Statistics</h1>
+<p>Detailed explanation of the following tables can be found <a
+href="statistics.html">here</a>.</p>
+<div class="row">
+<div class="col-md-6">
+<table>
+<caption>Size Related Properties</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="left">Original</th>
+<th align="left">Presolved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Variables</td>
+<td align="left">11811</td>
+<td align="left">11811</td>
+</tr>
+<tr class="even">
+<td align="left">Constraints</td>
+<td align="left">14478</td>
+<td align="left">14478</td>
+</tr>
+<tr class="odd">
+<td align="left">Binaries</td>
+<td align="left">11811</td>
+<td align="left">11811</td>
+</tr>
+<tr class="even">
+<td align="left">Integers</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Continuous</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">Implicit Integers</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Fixed Variables</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">Nonzero Density</td>
+<td align="left">0.00151955</td>
+<td align="left">0.00151955</td>
+</tr>
+<tr class="odd">
+<td align="left">Nonzeroes</td>
+<td align="left">259842</td>
+<td align="left">259842</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="col-md-6">
+<table>
+<caption>Constraint Classification Properties</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="left">Original</th>
+<th align="left">Presolved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Total</td>
+<td align="left">14478</td>
+<td align="left">14478</td>
+</tr>
+<tr class="even">
+<td align="left">Empty</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Free</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">Singleton</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Aggregations</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">Precedence</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Variable Bound</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">Set Partitioning</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Set Packing</td>
+<td align="left">14478</td>
+<td align="left">14478</td>
+</tr>
+<tr class="even">
+<td align="left">Set Covering</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Cardinality</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">Invariant Knapsack</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Equation Knapsack</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">Bin Packing</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Knapsack</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">Integer Knapsack</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Mixed Binary</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="even">
+<td align="left">General Linear</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Indicator</td>
+<td align="left">0</td>
+<td align="left">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="structure" class="section level1">
+<h1>Structure</h1>
+<p>Available nonzero structure and decomposition information. Further
+information can be found <a href="statistics.html">here</a>.</p>
+<div align="center">
+<div class="gallery">
+<a target="_blank" href="WebData/matrixplots/cdc7-4-3-2.png">
+<img src="WebData/matrixplots/cdc7-4-3-2.png" alt="Nonzero entries of original problem" width = "25%" />
+</a>
+<div class="desc">
+<p>Nonzero entries of original problem</p>
+</div>
+</div>
+<div class="gallery">
+<a target="_blank" href="WebData/presolved_matrixplots/p_cdc7-4-3-2.png">
+<img src="WebData/presolved_matrixplots/p_cdc7-4-3-2.png" alt="Matrix after trivial presolving" width = "25%" />
+</a>
+<div class="desc">
+<p>Nonzero entries after trivial presolving</p>
+</div>
+</div>
+</div>
+<div align="center">
+<div class="gallery">
+<a target="_blank" href="WebData/decomps_orig/cdc7-4-3-2.png">
+<img src="WebData/decomps_orig/cdc7-4-3-2.png" onerror="this.src='decomposition_unavailable.jpg'" alt="Decomposed structure of original problem" width = "25%" />
+</a>
+<div class="desc">
+<p>Decomposed structure of original problem (<a
+href="WebData/decomps_orig/cdc7-4-3-2.dec">dec-file</a>)</p>
+</div>
+</div>
+<div class="gallery">
+<a target="_blank" href="WebData/decomps_presolved/cdc7-4-3-2.png">
+<img src="WebData/decomps_presolved/cdc7-4-3-2.png" alt="Decomposed structure after trivial presolving" onerror="this.src='decomposition_unavailable.jpg'" width = "45%" />
+</a>
+<div class="desc">
+<p>Decomposed structure after trivial presolving (<a
+href="WebData/decomps_presolved/cdc7-4-3-2.dec">dec-file</a>)</p>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="right">value</th>
+<th align="right">min</th>
+<th align="right">median</th>
+<th align="right">mean</th>
+<th align="right">max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Components</td>
+<td align="right">0.30103</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr class="even">
+<td align="left">Constraint %</td>
+<td align="right"></td>
+<td align="right">100</td>
+<td align="right">100</td>
+<td align="right">100</td>
+<td align="right">100</td>
+</tr>
+<tr class="odd">
+<td align="left">Variable %</td>
+<td align="right"></td>
+<td align="right">100</td>
+<td align="right">100</td>
+<td align="right">100</td>
+<td align="right">100</td>
+</tr>
+<tr class="even">
+<td align="left">Score</td>
+<td align="right">0.00000</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="best-known-solutions" class="section level1">
+<h1>Best Known Solution(s)</h1>
+<p>Find solutions below. Download the archive containing all solutions
+from the <a href="download.html">Download</a> page.</p>
+<pre><code>## Warning in lapply(df[&quot;exactobjval&quot;], as.numeric): NAs introduced by coercion</code></pre>
+<table>
+<colgroup>
+<col width="0%" />
+<col width="2%" />
+<col width="1%" />
+<col width="2%" />
+<col width="2%" />
+<col width="2%" />
+<col width="12%" />
+<col width="2%" />
+<col width="72%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">ID</th>
+<th align="right">Objective</th>
+<th align="right">Exact</th>
+<th align="right">Int. Viol</th>
+<th align="right">Cons. Viol</th>
+<th align="right">Obj. Viol</th>
+<th align="left">Submitter</th>
+<th align="left">Date</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/9/cdc7-4-3-2.sol.gz">9</a></td>
+<td align="right">-296</td>
+<td align="right">-296</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Taishi Maeda and Ryuhei Miyashiro</td>
+<td align="left">2023-02-06</td>
+<td align="left">Obtained with Fixstars Amplify Annealing Engine, a
+GPU-based QUBO solver.</td>
+</tr>
+<tr class="even">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/8/cdc7-4-3-2.sol.gz">8</a></td>
+<td align="right">-294</td>
+<td align="right">-294</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Peng Lin, Shaowei Cai, Mengchuan Zou, Jinkun Lin</td>
+<td align="left">2023-05-03</td>
+<td align="left">Computed by local search based on the paper Peng Lin,
+Shaowei Cai, Mengchuan Zou, and Jinkun Lin. “New Characterizations and
+Efficient Local Search for General Integer Linear Programming”, arXiv
+preprint arXiv:2305.00188 (2023).</td>
+</tr>
+<tr class="odd">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/7/cdc7-4-3-2.sol.gz">7</a></td>
+<td align="right">-289</td>
+<td align="right">-289</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Yuji Koguma</td>
+<td align="left">2020-06-24</td>
+<td align="left">Obtained with a Tabu Search algorithm based on the
+paper, Koji Nonobe, Toshihide Ibaraki: "An Improved Tabu Search Method
+For The Weighted Constraint Satisfaction Problem," INFOR, Vol.39, No.2,
+pp.131-151, 2001</td>
+</tr>
+<tr class="even">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/6/cdc7-4-3-2.sol.gz">6</a></td>
+<td align="right">-288</td>
+<td align="right">-288</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Shunsuke Kamiya</td>
+<td align="left">2020-05-17</td>
+<td align="left">Computed with weighting local search with exploiting
+variable associations (WLS) ([1]) [1] Umetani, Shunji. “Exploiting
+variable associations to configure efficient local search algorithms in
+large-scale binary integer programs.” European Journal of Operational
+Research 263.1 (2017): 72-81.</td>
+</tr>
+<tr class="odd">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/5/cdc7-4-3-2.sol.gz">5</a></td>
+<td align="right">-285</td>
+<td align="right">-285</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Edward Rothberg</td>
+<td align="left">2020-04-22</td>
+<td align="left">Obtained with Gurobi 9.0 using the solution improvement
+heuristic</td>
+</tr>
+<tr class="even">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/4/cdc7-4-3-2.sol.gz">4</a></td>
+<td align="right">-282</td>
+<td align="right">-282</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Frederic Didier</td>
+<td align="left">2020-01-22</td>
+<td align="left">Obtained with Google OR-tools using 8 Threads through
+generating subproblems by fixing part of the current solution and trying
+to solve them with a sub CP-SAT solver</td>
+</tr>
+<tr class="odd">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/3/cdc7-4-3-2.sol.gz">3</a></td>
+<td align="right">-279</td>
+<td align="right"></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Edward Rothberg</td>
+<td align="left">2019-12-13</td>
+<td align="left">Obtained with Gurobi 9.0</td>
+</tr>
+<tr class="even">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/2/cdc7-4-3-2.sol.gz">2</a></td>
+<td align="right">-275</td>
+<td align="right"></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Robert Ashford and Alkis Vazacopoulos</td>
+<td align="left">2019-12-18</td>
+<td align="left">Found using ODH|CPlex</td>
+</tr>
+<tr class="odd">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/11/cdc7-4-3-2.sol.gz">11</a></td>
+<td align="right">-333</td>
+<td align="right">-333</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Alfonso Gippini Requeijo</td>
+<td align="left">2026-08-28</td>
+<td align="left">Daniel Heinlein, Michael Kiermaier, Sascha Kurz and
+Alfred Wassermann, “A subspace code of size 333 in the setting of a
+binary q-analog of the Fano plane”, arXiv:1708.06224, Advances in
+Mathematics of Communications 13(3), 2019, 457-475</td>
+</tr>
+<tr class="even">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/10/cdc7-4-3-2.sol.gz">10</a></td>
+<td align="right">-307</td>
+<td align="right">-307</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">Yuji Shinano, Stefan Vigerske</td>
+<td align="left">2025-10-16</td>
+<td align="left">Smoothie</td>
+</tr>
+<tr class="odd">
+<td align="left"><a
+href="downloads/solutions/cdc7-4-3-2/1/cdc7-4-3-2.sol.gz">1</a></td>
+<td align="right">-260</td>
+<td align="right">-260</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">-</td>
+<td align="left">2018-10-13</td>
+<td align="left">Solution found during MIPLIB2017 problem
+selection.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="similar-instances-in-collection" class="section level1">
+<h1>Similar instances in collection</h1>
+<p>The following instances are most similar to cdc7-4-3-2 in the
+collection. This similarity analysis is based on 100 scaled instance
+features describing properties of the variables, objective function,
+bounds, constraints, and right hand sides.</p>
+<table>
+<colgroup>
+<col width="1%" />
+<col width="13%" />
+<col width="1%" />
+<col width="1%" />
+<col width="1%" />
+<col width="1%" />
+<col width="1%" />
+<col width="1%" />
+<col width="3%" />
+<col width="2%" />
+<col width="1%" />
+<col width="68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Instance</th>
+<th align="left">Status</th>
+<th align="right">Variables</th>
+<th align="right">Binaries</th>
+<th align="right">Integers</th>
+<th align="right">Continuous</th>
+<th align="right">Constraints</th>
+<th align="right">Nonz.</th>
+<th align="left">Submitter</th>
+<th align="left">Group</th>
+<th align="left">Objective</th>
+<th align="left">Tags</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><a href="instance_details_cod105.html">cod105</a></td>
+<td align="left"><a href="tag_easy.html" class="nounderline"><span
+class="label label-easy">easy</span></a></td>
+<td align="right">1024</td>
+<td align="right">1024</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1024</td>
+<td align="right">57344</td>
+<td align="left">MIPLIB submission pool</td>
+<td align="left">–</td>
+<td align="left">-12</td>
+<td align="left"><a href="tag_benchmark.html" class="nounderline"><span
+class="label label-benchmark">benchmark</span></a>
+<a href="tag_binary.html" class="nounderline"><span
+class="label label-binary">binary</span></a>
+<a href="tag_benchmark_suitable.html" class="nounderline"><span
+class="label label-benchmark_suitable">benchmark_suitable</span></a>
+<a href="tag_set_packing.html" class="nounderline"><span
+class="label label-set_packing">set_packing</span></a></td>
+</tr>
+<tr class="even">
+<td align="left"><a
+href="instance_details_a2864-99blp.html">a2864-99blp</a></td>
+<td align="left"><a href="tag_hard.html" class="nounderline"><span
+class="label label-hard">hard</span></a></td>
+<td align="right">200787</td>
+<td align="right">200787</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">22117</td>
+<td align="right">20078717</td>
+<td align="left">Daniel Heinlein</td>
+<td align="left">selofsubspaces</td>
+<td align="left">-257</td>
+<td align="left"><a href="tag_binary.html" class="nounderline"><span
+class="label label-binary">binary</span></a>
+<a href="tag_set_packing.html" class="nounderline"><span
+class="label label-set_packing">set_packing</span></a>
+<a href="tag_invariant_knapsack.html" class="nounderline"><span
+class="label label-invariant_knapsack">invariant_knapsack</span></a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a
+href="instance_details_sorrell8.html">sorrell8</a></td>
+<td align="left"><a href="tag_easy.html" class="nounderline"><span
+class="label label-easy">easy</span></a></td>
+<td align="right">2046</td>
+<td align="right">2046</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">18944</td>
+<td align="right">37888</td>
+<td align="left">Toni Sorrell</td>
+<td align="left">independentset</td>
+<td align="left">-350</td>
+<td align="left"><a href="tag_binary.html" class="nounderline"><span
+class="label label-binary">binary</span></a>
+<a href="tag_decomposition.html" class="nounderline"><span
+class="label label-decomposition">decomposition</span></a>
+<a href="tag_variable_bound.html" class="nounderline"><span
+class="label label-variable_bound">variable_bound</span></a></td>
+</tr>
+<tr class="even">
+<td align="left"><a
+href="instance_details_sorrell7.html">sorrell7</a></td>
+<td align="left"><a href="tag_open.html" class="nounderline"><span
+class="label label-open">open</span></a></td>
+<td align="right">2048</td>
+<td align="right">2048</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">78848</td>
+<td align="right">157696</td>
+<td align="left">Toni Sorrell</td>
+<td align="left">independentset</td>
+<td align="left">-198.0*</td>
+<td align="left"><a href="tag_binary.html" class="nounderline"><span
+class="label label-binary">binary</span></a>
+<a href="tag_variable_bound.html" class="nounderline"><span
+class="label label-variable_bound">variable_bound</span></a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="instance_details_z26.html">z26</a></td>
+<td align="left"><a href="tag_open.html" class="nounderline"><span
+class="label label-open">open</span></a></td>
+<td align="right">17937</td>
+<td align="right">17937</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">850513</td>
+<td align="right">1715613</td>
+<td align="left">Daniel Bienstock</td>
+<td align="left">–</td>
+<td align="left">-1198.0*</td>
+<td align="left"><a href="tag_binary.html" class="nounderline"><span
+class="label label-binary">binary</span></a>
+<a href="tag_variable_bound.html" class="nounderline"><span
+class="label label-variable_bound">variable_bound</span></a>
+<a href="tag_set_packing.html" class="nounderline"><span
+class="label label-set_packing">set_packing</span></a></td>
+</tr>
+</tbody>
+</table>
+<div id="reference" class="section level2">
+<h2>Reference</h2>
+<pre><code>@article{honold2015optimal,
+  title={Optimal binary subspace codes of length 6, constant dimension 3 and minimum subspace distance 4},
+  author={Honold, Thomas and Kiermaier, Michael and Kurz, Sascha},
+  journal={Contemporary Mathematics},
+  volume={632},
+  pages={157--172},
+  year={2015},
+}
+
+@incollection{kohnert2008construction,
+  title={Construction of large constant dimension codes with a prescribed minimum distance},
+  author={Kohnert, Axel and Kurz, Sascha},
+  booktitle={Mathematical Methods in Computer Science},
+  volume={5393},
+  pages={31--42},
+  year={2008},
+  publisher={Springer}
+}</code></pre>
+</div>
+</div>
+
+<hr /><address>Last Update 2026 by <a href="https://www.zib.de/de/members/turner">Mark Turner</a>
+<br /> generated with <a href="https://rmarkdown.rstudio.com/index.html">R Markdown</a>
+<br />&copy;  by Zuse Institute Berlin (ZIB)<br />
+<a href="https://www.zib.de/impressum_datenschutz">Imprint</a> </address>
+<!-- Piwik -->
+<script type="text/javascript">
+  var _paq = _paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u=(("https:" == document.location.protocol) ? "https" : "http") + "://stat.kobv.de/piwik/";
+    _paq.push(['setTrackerUrl', u+'piwik.php']);
+    _paq.push(['setSiteId', 39]);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0]; g.type='text/javascript';
+    g.defer=true; g.async=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript><p><img src="https://stat.kobv.de/piwik/piwik.php?idsite=39" style="border:0;" alt="" /></p></noscript>
+<!-- End Piwik Code -->
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
