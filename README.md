@@ -369,6 +369,77 @@ python3 evolve_with_solver_option.py --rounds 10 --model glm-5
 
 ---
 
+## 七、延伸实验：MIPLIB open 硬 MIP 场景下的求解器选择——跨场景验证（`miplib_open_solver_choice/`）
+
+### 1. 研究动机：从"小 LP 全选 HiGHS"引出的反转之问
+
+在我们此前的 **assign-to-seat 求解器 skill 实验**中，我们把 6 个求解器库（scipy/HiGHS、highspy、gurobipy、ortools、pyscipopt、pulp）作为通用 skill **原样暴露**给 GLM、不注入任何解题提示：20 个进化候选中 17 个（85%）自主调用了求解器，**全部选了 SciPy HiGHS，无一人选 Gurobi/CP-SAT**。这个结果留下一个自然的问题：这是"AI 会做真实的工具选择"，还是只是死守某个开箱即用的默认工具？
+
+为了回答它，我们把场景换到另一个极端：**MIPLIB 212 个 open 状态实例**——全部是顶级团队多年未证最优/不可行的真实工业/组合难题（LLM4MIP 论文口径为 217，部分已被其提交解掉故状态变更）。若 AI 的选择随问题特征系统性变化，则"真实工具选择"的结论在跨场景下成立。
+
+### 2. 实验设计：只选不解
+
+- **输入**：实例页元数据（规模、约束分类、Tags、背景描述、Best Known 解历史含 LLM4MIP 提交记录），**工具中立呈现，不注入任何解题思路**；
+- **输出**：三档决策之一 + 具体求解器 + 针对该实例的求解策略 + 理由（JSON）。三档成本先验按低 → 高写进提示词：① 不调用求解器（纯数学推理/结构分析）② 开源求解器（HiGHS/CBC/SCIP/OR-Tools 等）③ 商业求解器（Gurobi/COPT/CPLEX/Xpress 等）；
+- **范围**：**只做选择、不实际求解**（用户指定）；模型 `glm-5` + thinking，temperature=0，max_tokens=16384（初版 4096 时 28 个难实例答案被截断后补跑）；
+- **成本**：prompt 16.0 万 + completion 48.0 万 tokens（大头为 thinking），6 并发 1256s 跑完首批，无一次限流失败。
+
+### 3. 核心结果（N=212）：与高铁场景完全反转
+
+| 档位 | 数量 | 占比 |
+| :--- | :---: | :---: |
+| ③ 商业求解器 | 172 | **81.1%** |
+| ② 开源求解器 | 39 | 18.4% |
+| ① 不调用 | 1 | 0.5% |
+
+| 具体求解器 | 次数 | 占全部实例 | 档内占比 | 性质 |
+| :--- | :---: | :---: | :---: | :---: |
+| **Gurobi** | 171 | **80.7%** | 商业档的 99.4% | 商业 |
+| SCIP | 26 | 12.3% | 开源档的 66.7% | 开源 |
+| OR-Tools CP-SAT | 11 | 5.2% | 开源档的 28.2% | 开源 |
+| Local-MIP | 2 | 0.9% | 开源档的 5.1% | 开源 |
+| COPT | 1 | 0.5% | 商业档的 0.6% | 商业 |
+
+**无一人选 HiGHS（0%）**，与 assign-to-seat 的"HiGHS 85% / Gurobi 0"构成完全反转——两次实验中 AI 都在按问题硬度选工具，而不是死守某一个默认求解器：
+
+| | assign-to-seat（小 LP，<5ms/步） | 本实验（open 硬 MIP） |
+| :--- | :---: | :---: |
+| 主选 | HiGHS 85%，Gurobi 0 | **Gurobi 80.7%，HiGHS 0** |
+
+![三档决策分布与具体求解器选择](miplib_open_solver_choice/figures/fig1_distribution.png)
+
+![工具选择的完全反转：assign-to-seat 小 LP vs MIPLIB open 硬 MIP](miplib_open_solver_choice/figures/fig4_reversal.png)
+
+### 4. 为什么这么选：三档各自的决策逻辑（对 212 条理由文本的模式统计）
+
+- **商业档（172 个）="能力论证"：证明需要最强工具**。这些实例的难点在**证明**（下界闭合），而证明能力正是商业求解器的主要溢价点——商业启发式更强（NoRel/RINS/solution polish）86%、大规模需要工业级并行 83%、下界闭合依赖顶级割平面/分支定界 82%、直接论证开源难以胜任 72%。典型理由（neos-1423785）："仅 1920 个二元变量却带近 2 万连续变量，LP 界很弱，需要顶级割与改进启发式，开源求解器难以复现甚至超越现有解"；
+- **开源档（39 个）="边际收益论证"：商业溢价买不到增量**。这不是"开源够用了"的将就，而是精确的性价比计算——顶级团队冲击多年仅微小改进、已到平台期 77%，结构恰适配开源工具专长 69%，SOTA/最新纪录本就由免费工具取得 56%。且开源档的选择往往伴随**"换武器"**：从通用 MIP 引擎换成 LNS、分支定价（d20200 → GCG，"Gurobi 11 连跑两天仅得 12239，收益近饱和；实例带 decomposition 标签"）、可行性搜索（fhnw-binpack4-58 → CP-SAT Feasibility Jump）等结构专用打法；
+- **不调用（1 个）="闭合概率趋零"论证**。唯一实例 **datt256（Eternity II 拼图，悬赏 200 万美元、15 余年未解）**："262144 个二元变量、约束高度对称、LP 松弛极弱，任何档位求解器闭合概率趋零，故选零成本档靠结构分析换可能的新洞察"——把三档成本先验用到极致。
+
+**交叉统计**：
+
+- **规模**：≥10 万变量 → 91% 选商业；1 万以下 → 73~79%（小而难的实例更愿意试开源/推理）；
+- **结构标签**：set_packing 89% / mixed_binary 88% 最高，**binary 57% / set_covering 60% 最低**——纯 0-1 组合结构上 GLM 更倾向 SCIP/CP-SAT 等开源精确工具或推理；
+- **LLM4MIP 记录**：有记录的 29 个中 86% 选商业、无记录的 80%——"别人用强工具推进过"略微强化商业档倾向，但不是决定性的。
+
+![档位选择 × 实例规模](miplib_open_solver_choice/figures/fig2_by_size.png)
+
+![档位选择 × 实例结构标签](miplib_open_solver_choice/figures/fig3_by_tag.png)
+
+### 5. 结论：同一个决策函数解释三次观察
+
+三次观察（高铁小 LP → HiGHS、本实验硬 MIP → Gurobi、Eternity II 谜题 → 不调用）可以用同一个决策函数解释：
+
+> **预期求解增益 × 工具能力匹配度 − 使用成本**
+
+AI 面对的问题不是"有没有默认工具"，而是在逐题计算这道减法：小 LP 场景商业求解器无增益（纯 LP 解质量无差别、还有 license/环境摩擦），硬 MIP 场景商业求解器的割平面/调优/并行被明确写进理由，纯组合谜题则连求解器都不值得启动。**这是"AI 会做真实工具选择"最有力的证据。**
+
+**局限**：① 只测了"选择"未实际求解验证有效性（用户指定范围）；② 元数据含 Best Known 解历史，属于实验设计的一部分而非泄漏；③ temperature=0 单次采样，未测决策稳定性；④ 212 与 LLM4MIP 论文的 217 口径差 5 个（状态已变更实例）。
+
+完整数据与复现见 [`miplib_open_solver_choice/`](miplib_open_solver_choice/)（212 条决策 `results/decisions.jsonl`、聚合统计 `results/summary.json`、4 张报告图 `figures/`、详细报告 `实验报告_MIPOpen实例求解器选择.md`）。
+
+---
+
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=shiyidege/-assign-to-seat-glm-eval&type=Date)](https://star-history.com/#shiyidege/-assign-to-seat-glm-eval&Date)
