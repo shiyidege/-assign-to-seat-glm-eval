@@ -366,3 +366,9 @@ python3 evolve_with_solver_option.py --rounds 10 --model glm-5
 | **极致低延迟 / 严禁引入任何求解器 / 含复杂非凸业务规则** | **高配大模型（`glm-5.3`）Top-K 离线进化纯代码策略（如 `E097`）** | **~94.2%**（同分布）<br>**~97.0%**（匹配稀缺度大列车） | **~0.1 ms/步**<br>线上零 API 成本 | 进化训练集务必覆盖**宽/中/紧多档稀缺度**，避免极端稀缺外推失准 |
 | **复杂混合问题（LP 松弛 + 非线性业务修正）** | **AI + 可选求解器组件（`solver_toolkit`）联合进化** | 潜力 **≥ 95.5%**（兼具 LP 全局定价与 AI 有限样本方差校准） | ~1 ms/步<br>线上零 API 成本 | 务必给工具加**强类型校验、禁止静默吞错、反馈回退率指标**，并用高配模型而非 flash 档进化 |
 | **线上逐单直接调 LLM 做数值控票** | ❌ **不推荐** | ~73.7%（低于贪心） | > 3,000 ms/步<br>高额 Token 费用 | 数值尺度失真严重且延迟不可接受 |
+
+---
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=shiyidege/-assign-to-seat-glm-eval&type=Date)](https://star-history.com/#shiyidege/-assign-to-seat-glm-eval&Date)
